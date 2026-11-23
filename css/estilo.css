@@ -1,0 +1,227 @@
+:root {
+    --oliva: #777d61;
+    --areia: #a9a58a;
+    --creme: #e9e2d2;
+    --marfim: #f7f4eb;
+    --marrom: #554e3e;
+}
+
+body {
+    background-color: var(--marfim);
+    color: var(--marrom);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cabecalho {
+    align-items: center;
+    background-color: var(--marfim);
+    border-bottom: 1px solid var(--creme);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+    padding: 0.75rem clamp(1rem, 5vw, 4rem);
+}
+
+.marca {
+    align-items: center;
+    color: var(--marrom);
+    display: inline-flex;
+    font-size: 1.25rem;
+    font-weight: 700;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.marca img {
+    height: 5rem;
+    object-fit: contain;
+    width: 4.5rem;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    border-radius: 0.35rem;
+    color: var(--marrom);
+    display: block;
+    padding: 0.65rem 0.85rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu a:hover,
+.menu a:focus-visible,
+.menu a[aria-current="page"] {
+    background-color: var(--creme);
+    color: var(--marrom);
+}
+
+.apresentacao {
+    align-items: center;
+    background-color: var(--creme);
+    display: grid;
+    gap: clamp(2rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 0.85fr);
+    padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 10vw, 8rem);
+}
+
+.apresentacao-conteudo {
+    max-width: 38rem;
+}
+
+.sobretitulo {
+    color: var(--oliva);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin: 0 0 0.75rem;
+    text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+.apresentacao h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.3rem, 5vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1.12;
+    margin-bottom: 1.25rem;
+}
+
+.apresentacao-texto {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 34rem;
+}
+
+.botao {
+    background-color: var(--oliva);
+    border-radius: 0.35rem;
+    color: var(--marfim);
+    display: inline-block;
+    font-weight: 700;
+    padding: 0.8rem 1.2rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.botao:hover,
+.botao:focus-visible {
+    background-color: var(--marrom);
+}
+
+.imagem-principal {
+    border-radius: 48% 48% 0.5rem 0.5rem;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    width: 100%;
+}
+
+.destaques {
+    margin: 0 auto;
+    max-width: 1100px;
+    padding: clamp(3rem, 7vw, 6rem) 1.5rem;
+    text-align: center;
+}
+
+.destaques h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+}
+
+.destaques-intro {
+    color: var(--oliva);
+    margin-bottom: 2.5rem;
+}
+
+.grade-destaques {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    text-align: left;
+}
+
+.cartao-destaque {
+    background-color: #fff;
+    border: 1px solid var(--creme);
+    border-radius: 0.6rem;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgb(85 78 62 / 8%);
+}
+
+.cartao-destaque img {
+    display: block;
+    height: 280px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.cartao-destaque h3,
+.cartao-destaque p {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+}
+
+.cartao-destaque h3 {
+    color: var(--marrom);
+    border-left: 3px solid var(--areia);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+    margin-top: 1.1rem;
+    padding-left: 0.65rem;
+}
+
+.rodape {
+    background-color: var(--marrom);
+    color: var(--marfim);
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.rodape p {
+    margin: 0;
+}
+
+@media (max-width: 520px) {
+    .cabecalho {
+        justify-content: center;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .apresentacao {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .imagem-principal {
+        height: 300px;
+        justify-self: center;
+        max-width: 360px;
+    }
+
+    .grade-destaques {
+        grid-template-columns: 1fr;
+    }
+}
