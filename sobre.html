@@ -1,26 +1,240 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sobre | Kelle Atelier</title>
+    <title>O Ateliê — KeLle Atelier</title>
+    <meta name="description" content="Conheça a KeLle Atelier: um ateliê independente onde moda, arte e crochê se encontram em peças feitas com tempo e afeto.">
+    <meta name="theme-color" content="#f6efe4">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilo.css">
+    <script>
+        (function (r) {
+            r.classList.add("js");
+            try {
+                if (sessionStorage.getItem("ka-transicao")) { r.classList.add("chegando"); sessionStorage.removeItem("ka-transicao"); }
+                else if (!sessionStorage.getItem("ka-visitou")) { r.classList.add("primeira-visita"); }
+            } catch (e) {}
+        })(document.documentElement);
+    </script>
+    <script src="js/script.js" defer></script>
 </head>
 <body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="abertura" aria-hidden="true">
+        <div class="abertura__marca">
+            <p class="abertura__nome"><span style="--i:0">K</span><span style="--i:1">e</span><span style="--i:2">L</span><span style="--i:3">l</span><span style="--i:4">e</span></p>
+            <svg class="fio" viewBox="0 0 600 60" aria-hidden="true"><path d="M2 40 C 90 40, 150 22, 236 32 S 334 52, 372 38 C 396 29, 400 10, 384 8 C 366 6, 360 30, 386 38 C 430 52, 510 30, 598 30"/></svg>
+            <p class="abertura__sub">Atelier</p>
+        </div>
+    </div>
+    <div class="cortina" aria-hidden="true"></div>
+
     <header class="cabecalho">
-        <a class="marca" href="index.html">
-            <img src="img/logo.png" alt="">
-            <span>Kelle Atelier</span>
-        </a>
-        <nav aria-label="Navegação principal">
-            <ul class="menu">
-                <li><a href="index.html">Início</a></li>
-                <li><a href="sobre.html" aria-current="page">Sobre</a></li>
-                <li><a href="servicos.html">Serviços</a></li>
-                <li><a href="contato.html">Contato</a></li>
-            </ul>
-        </nav>
+        <div class="cabecalho__interno">
+            <a class="marca" href="index.html" aria-label="KeLle Atelier — página inicial">
+                <span class="marca__nome">Ke<i>L</i>le</span>
+                <span class="marca__sub">Atelier</span>
+            </a>
+            <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
+                <span class="menu-botao__texto">Menu</span>
+                <span class="menu-botao__linhas" aria-hidden="true"><span></span><span></span></span>
+            </button>
+            <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="index.html"><span class="num">01</span>Início</a></li>
+                    <li><a href="sobre.html" aria-current="page"><span class="num">02</span>O Ateliê</a></li>
+                    <li><a href="servicos.html"><span class="num">03</span>Criações</a></li>
+                    <li><a href="contato.html"><span class="num">04</span>Contato</a></li>
+                </ul>
+                <p class="navegacao__rodape">Crochê, moda e arte feitos à mão.<br>Peças únicas, criadas com tempo.</p>
+            </nav>
+        </div>
     </header>
-    <h1>Sobre</h1>
+
+    <main id="conteudo">
+
+        <!-- ===================== ABERTURA ===================== -->
+        <section class="abertura-pagina" aria-labelledby="titulo-pagina">
+            <div class="grade">
+                <p class="abertura-pagina__rotulo rotulo" data-entrada style="--atraso:.15s">O ateliê</p>
+                <h1 class="abertura-pagina__titulo" id="titulo-pagina">
+                    <span class="linha" style="--i:0"><span>Um ateliê</span></span>
+                    <span class="linha recuo" style="--i:1"><span><em>feito de tempo</em></span></span>
+                    <span class="linha" style="--i:2"><span>e de afeto.</span></span>
+                </h1>
+                <p class="abertura-pagina__texto texto" data-entrada style="--atraso:.8s">Por trás de cada peça existem horas de dedicação, escolhas cuidadosas e uma vontade simples: criar coisas que importem.</p>
+            </div>
+        </section>
+
+        <section class="sobre-hero" aria-label="Fotografias do ateliê">
+            <div class="grade">
+                <figure class="sobre-hero__imagem moldura" data-revelar="imagem">
+                    <div class="paralaxe" data-paralaxe="0.08">
+                        <img src="img/web/blusa-1600.jpg"
+                             srcset="img/web/blusa-800.jpg 800w, img/web/blusa-1600.jpg 1044w"
+                             sizes="(max-width: 820px) 92vw, 56vw"
+                             width="1044" height="762"
+                             alt="Blusa de crochê vazada em tom cru, vestida com colar dourado e calça jeans.">
+                    </div>
+                </figure>
+                <div class="sobre-hero__lado">
+                    <figure class="moldura" data-revelar="imagem" style="--atraso:.3s">
+                        <img src="img/web/chaveiro-mao-800.jpg"
+                             srcset="img/web/chaveiro-mao-800.jpg 600w, img/web/chaveiro-mao-1600.jpg 1086w"
+                             sizes="(max-width: 820px) 70vw, 30vw"
+                             width="1086" height="1448" loading="lazy"
+                             alt="Mão aberta segurando um chaveiro amigurumi branco de gatinho.">
+                    </figure>
+                    <p class="legenda" data-revelar><span>Feito à mão, literalmente.</span><i>Morfeu</i></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== HISTÓRIA ===================== -->
+        <section class="secao historia" aria-labelledby="titulo-historia" style="padding-top:0">
+            <div class="grade">
+                <h2 class="historia__titulo" id="titulo-historia" data-revelar="linhas">
+                    <span class="linha" style="--i:0"><span>Moda, arte e</span></span>
+                    <span class="linha" style="--i:1"><span><em>artesanato</em></span></span>
+                    <span class="linha" style="--i:2"><span>no mesmo fio.</span></span>
+                </h2>
+                <div class="historia__colunas" data-revelar style="--atraso:.2s">
+                    <p>A KeLle Atelier é um ateliê independente de crochê, moda e artesanato. Nasceu do encontro entre o gosto pelo trabalho manual e o desejo de criar peças com identidade — objetos que fogem da pressa e da produção em série.</p>
+                    <p>Cada criação começa muito antes do primeiro ponto: na escolha do fio, da cor, da textura que vai dar corpo à ideia. Depois vem o tempo — o tempo de tecer, desfazer, ajustar, até que a peça encontre a sua forma.</p>
+                    <p>Bolsas, roupas, amigurumis e pelúcias convivem aqui com a mesma intenção: unir delicadeza e presença, cuidado e personalidade. Nada é igual, porque nenhuma mão repete exatamente o mesmo gesto.</p>
+                    <p>Mais do que apresentar objetos, queremos compartilhar um jeito de olhar para as coisas: com calma, com atenção aos detalhes e com afeto por aquilo que é feito para durar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== VALORES ===================== -->
+        <section class="secao valores" aria-labelledby="titulo-valores">
+            <div class="grade cabeca-secao">
+                <p class="cabeca-secao__rotulo rotulo" data-revelar>O que nos guia</p>
+                <h2 class="cabeca-secao__titulo" id="titulo-valores" data-revelar="linhas">
+                    <span class="linha" style="--i:0"><span>Três <em>pontos</em></span></span>
+                    <span class="linha" style="--i:1"><span>de partida.</span></span>
+                </h2>
+            </div>
+            <div class="grade">
+                <ul class="valores__lista">
+                    <li data-revelar>
+                        <span class="numero">i.</span>
+                        <h3>Tempo</h3>
+                        <p>Respeitamos o ritmo de cada peça. O feito à mão não se apressa — e é justamente isso que o torna precioso.</p>
+                    </li>
+                    <li data-revelar style="--atraso:.15s">
+                        <span class="numero">ii.</span>
+                        <h3>Singularidade</h3>
+                        <p>Criamos peças únicas ou em pequenas tiragens. Pequenas variações não são defeitos: são assinatura.</p>
+                    </li>
+                    <li data-revelar style="--atraso:.3s">
+                        <span class="numero">iii.</span>
+                        <h3>Afeto</h3>
+                        <p>Cada criação é pensada para alguém. Para acompanhar, aquecer, presentear — e ficar.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===================== PROCESSO ===================== -->
+        <section class="secao processo" aria-labelledby="titulo-processo">
+            <div class="grade cabeca-secao">
+                <p class="cabeca-secao__rotulo rotulo" data-revelar>Processo</p>
+                <h2 class="cabeca-secao__titulo" id="titulo-processo" data-revelar="linhas">
+                    <span class="linha" style="--i:0"><span>Do fio</span></span>
+                    <span class="linha" style="--i:1"><span><em>à forma.</em></span></span>
+                </h2>
+                <p class="cabeca-secao__texto texto" data-revelar style="--atraso:.2s">Quatro tempos que se repetem em cada criação — nenhum deles com pressa.</p>
+            </div>
+            <div class="grade">
+                <ol class="processo__lista">
+                    <li data-revelar>
+                        <h3><span class="numero">01</span> O fio</h3>
+                        <p>Tudo começa pela matéria: cor, espessura, toque. A escolha do fio define o caráter da peça.</p>
+                    </li>
+                    <li data-revelar style="--atraso:.12s">
+                        <h3><span class="numero">02</span> O ponto</h3>
+                        <p>Ponto a ponto, a ideia ganha volume. É a etapa mais longa — e a mais silenciosa.</p>
+                    </li>
+                    <li data-revelar style="--atraso:.24s">
+                        <h3><span class="numero">03</span> O acabamento</h3>
+                        <p>Arremates, ajustes, aplicações. O cuidado com o detalhe é o que separa o feito do bem-feito.</p>
+                    </li>
+                    <li data-revelar style="--atraso:.36s">
+                        <h3><span class="numero">04</span> O encontro</h3>
+                        <p>A peça segue para quem vai usá-la, embalada com o mesmo cuidado com que foi criada.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- ===================== CITAÇÃO ===================== -->
+        <section class="citacao" aria-label="Citação">
+            <div class="citacao__imagem">
+                <div class="paralaxe" data-paralaxe="0.1" style="height:100%">
+                    <img src="img/web/pelucia-1600.jpg"
+                         srcset="img/web/pelucia-800.jpg 597w, img/web/pelucia-1600.jpg 896w"
+                         sizes="100vw" width="896" height="1200" loading="lazy"
+                         alt="Pelúcia de crochê em fio mesclado cinza e areia, sentada no braço de uma poltrona de linho, com luz suave de fim de tarde.">
+                </div>
+            </div>
+            <div class="grade">
+                <blockquote data-revelar>
+                    <p>Cada ponto guarda um <em>instante.</em> Juntos, eles contam a história de quem fez — e de quem vai guardar.</p>
+                    <footer>KeLle Atelier</footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="secao" aria-label="Próximo passo">
+            <div class="grade">
+                <p style="grid-column: 1 / -1; text-align: center" data-revelar>
+                    <a class="link-fio" href="servicos.html">Conhecer as criações <span class="seta" aria-hidden="true">→</span></a>
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <div class="grade">
+            <div class="rodape__chamada" data-revelar>
+                <p class="rotulo">Encomendas &amp; conversas</p>
+                <h2 class="rodape__titulo">Conte sua ideia.<br><em>A gente tece</em> o resto.</h2>
+                <a class="link-fio" href="contato.html">Iniciar uma conversa <span class="seta" aria-hidden="true">→</span></a>
+            </div>
+            <div class="rodape__colunas">
+                <div>
+                    <h2>Navegar</h2>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="sobre.html">O Ateliê</a></li>
+                        <li><a href="servicos.html">Criações</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Ateliê</h2>
+                    <ul>
+                        <li><a href="mailto:ola@kelleatelier.com.br">ola@kelleatelier.com.br</a></li>
+                        <li>@kelle.atelier</li>
+                        <li>Atendimento com hora marcada</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <svg class="fio" viewBox="0 0 1440 60" data-revelar="fio" aria-hidden="true"><path d="M0 36 C 260 36, 430 18, 660 30 S 900 50, 960 32 C 988 22, 992 4, 972 4 C 950 4, 948 30, 978 36 C 1080 54, 1260 28, 1440 30"/></svg>
+        <p class="rodape__marca" aria-hidden="true">Ke<i>L</i>le Atelier</p>
+        <div class="rodape__base">
+            <span>© <span data-ano>2026</span> KeLle Atelier — feito à mão, com tempo.</span>
+            <span>Projeto acadêmico e conceitual · sem fins comerciais</span>
+        </div>
+    </footer>
 </body>
 </html>
