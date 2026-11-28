@@ -916,7 +916,7 @@ button.link-fio {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(var(--zoom, 2));
+  transform: scale(var(--zoom, 1.3));
   transform-origin: var(--foco, 50% 50%);
   transition: transform 1.6s var(--suave);
 }
@@ -931,7 +931,7 @@ button.link-fio {
 .materia__item.aberto { flex-grow: 3.4; }
 .materia__item:hover img,
 .materia__item:focus-within img,
-.materia__item.aberto img { transform: scale(calc(var(--zoom, 2) * 0.82)); }
+.materia__item.aberto img { transform: scale(calc(var(--zoom, 1.3) * 0.82)); }
 .materia__legenda {
   position: absolute;
   inset: auto 0 0 0;
@@ -974,6 +974,7 @@ button.link-fio {
 .faixa {
   overflow: hidden;
   padding-block: clamp(2rem, 4vw, 3.25rem);
+  margin-block: clamp(2rem, 5vw, 2rem);
   border-block: 1px solid var(--linha);
   white-space: nowrap;
 }
@@ -1006,6 +1007,11 @@ button.link-fio {
 .convite {
   padding-top: 0.5rem;
   text-align: center;
+}
+.catalogo {
+  display: flex;
+  justify-content: center;
+  padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 .convite > div {
   display: flex;
