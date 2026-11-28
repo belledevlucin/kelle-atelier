@@ -14,25 +14,12 @@
     <script>
         (function (r) {
             r.classList.add("js");
-            try {
-                if (sessionStorage.getItem("ka-transicao")) { r.classList.add("chegando"); sessionStorage.removeItem("ka-transicao"); }
-                else if (!sessionStorage.getItem("ka-visitou")) { r.classList.add("primeira-visita"); }
-            } catch (e) {}
         })(document.documentElement);
     </script>
     <script src="js/script.js" defer></script>
 </head>
 <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
-
-    <div class="abertura" aria-hidden="true">
-        <div class="abertura__marca">
-            <p class="abertura__nome"><span style="--i:0">K</span><span style="--i:1">e</span><span style="--i:2">L</span><span style="--i:3">l</span><span style="--i:4">e</span></p>
-            <svg class="fio" viewBox="0 0 600 60" aria-hidden="true"><path d="M2 40 C 90 40, 150 22, 236 32 S 334 52, 372 38 C 396 29, 400 10, 384 8 C 366 6, 360 30, 386 38 C 430 52, 510 30, 598 30"/></svg>
-            <p class="abertura__sub">Atelier</p>
-        </div>
-    </div>
-    <div class="cortina" aria-hidden="true"></div>
 
     <header class="cabecalho">
         <div class="cabecalho__interno">

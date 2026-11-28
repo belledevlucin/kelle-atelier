@@ -11,6 +11,7 @@
   --linho: #ece2d2;
   --areia: #d8c6ab;
   --cafe: #2e211a;
+  --marca: #5f361e;
   --chocolate: #573c2d;
   --texto-suave: #6a5646;
   --terracota: #9a5236;
@@ -37,7 +38,7 @@
   --secao: clamp(5.5rem, 13vw, 11.5rem);
   --vao: clamp(1rem, 2vw, 2rem);
   --largura-max: 1560px;
-  --altura-cabecalho: 5.25rem;
+  --altura-cabecalho: 7rem;
 
   /* Movimento */
   --suave: cubic-bezier(0.22, 1, 0.36, 1);
@@ -150,14 +151,34 @@ em, .italico { font-style: italic; }
   text-transform: uppercase;
   color: var(--texto-suave);
 }
-.rotulo::before {
+
+/* Traço à esquerda */
+.rotulo--esquerda::before {
   content: "";
   width: 2.25rem;
   height: 1px;
   background: currentColor;
   opacity: 0.6;
 }
-.rotulo--sem-traco::before { display: none; }
+
+/* Traço à direita */
+.rotulo--direita::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+/* Traços dos dois lados */
+.rotulo--ambos::before,
+.rotulo--ambos::after {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
 
 .lead {
   font-family: var(--serifada);
@@ -250,6 +271,7 @@ button.link-fio {
   inset: 0 0 auto 0;
   z-index: 100;
   transition: transform 0.7s var(--suave), background-color 0.6s ease, box-shadow 0.6s ease;
+  background-color: var(--terracota);
 }
 .cabecalho__interno {
   display: flex;
@@ -274,7 +296,7 @@ button.link-fio {
   opacity: 0;
   transition: opacity 0.6s ease;
 }
-.cabecalho.rolou::before { opacity: 1; }
+
 .cabecalho.oculto { transform: translateY(-100%); }
 
 .marca {
@@ -287,17 +309,18 @@ button.link-fio {
 }
 .marca__nome {
   font-family: var(--serifada);
-  font-size: 1.85rem;
+  font-size: 2.5rem;
   font-weight: 400;
   letter-spacing: -0.01em;
+  color: var(--areia);
 }
-.marca__nome i { font-weight: 300; color: var(--terracota); }
+.marca__nome i { font-weight: 300; color: var(--areia); }
 .marca__sub {
   font-size: 0.625rem;
   font-weight: 400;
   letter-spacing: 0.42em;
   text-transform: uppercase;
-  color: var(--texto-suave);
+  color: var(--areia);
 }
 
 .navegacao ul {
@@ -315,6 +338,7 @@ button.link-fio {
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  color: var(--areia);
 }
 .navegacao a .num { display: none; }
 .navegacao a::after {
@@ -406,13 +430,13 @@ button.link-fio {
     transition: transform 0.9s var(--suave);
   }
   .navegacao a::after { display: none; }
-  .navegacao a[aria-current="page"] { font-style: italic; color: var(--terracota); }
+  .navegacao a[aria-current="page"] { font-style: italic; color: var(--areia); }
   .navegacao a .num {
     display: inline;
     font-family: var(--sans);
     font-size: var(--fs-rotulo);
     letter-spacing: 0.2em;
-    color: var(--texto-suave);
+    color: var(--areia);
   }
   .menu-aberto .navegacao a { transform: none; }
   .menu-aberto .navegacao li:nth-child(1) a { transition-delay: 0.25s; }
@@ -433,6 +457,11 @@ button.link-fio {
 /* ---------- 5. Abertura, cortina de transição e cursor ---------- */
 .abertura,
 .cortina { display: none; }
+
+.js .abertura,
+.js .cortina,
+.js.primeira-visita .abertura,
+.js.chegando .cortina { display: none !important; }
 
 .js .abertura {
   position: fixed;
@@ -547,6 +576,7 @@ button.link-fio {
 .linha {
   display: block;
   overflow: hidden;
+  font-size: 100px;
   padding-bottom: 0.1em;
   margin-bottom: -0.1em;
 }
@@ -630,15 +660,14 @@ button.link-fio {
 .hero__titulo em { color: var(--terracota); font-weight: 300; }
 .hero__rodape {
   display: grid;
-  grid-template-columns: minmax(0, 22rem) auto;
+  grid-template-columns: minmax(0, 32rem) auto;
   align-items: end;
   gap: 2rem 3rem;
   margin-top: clamp(2.25rem, 4vw, 3.5rem);
-  padding-left: clamp(0rem, 9vw, 9rem);
 }
 .hero__rodape p { color: var(--texto-suave); }
 
-.hero__figuras { grid-column: 8 / 13; grid-row: 1; position: relative; }
+.hero__figuras { grid-column: 8 / 13; grid-row: 1; position: relative; margin-right: 4rem; }
 .hero__principal { aspect-ratio: 983 / 1340; }
 .hero__secundaria {
   position: absolute;
@@ -974,13 +1003,21 @@ button.link-fio {
 @keyframes corre { to { transform: translateX(-50%); } }
 
 /* ---------- 13. Convite (ateliê) ---------- */
+.convite {
+  padding-top: 0.5rem;
+  text-align: center;
+}
+.convite > div {
+  display: flex;
+  justify-content: center;
+}
 .convite .grade { align-items: center; row-gap: 3rem; }
 .convite__figura { grid-column: 2 / 6; position: relative; }
 .convite__figura .moldura { aspect-ratio: 1086 / 1448; }
 .convite__texto { grid-column: 7 / 12; }
 .convite__titulo { font-size: var(--fs-h2); margin: 1.5rem 0 2rem; }
 .convite__titulo em { color: var(--terracota); }
-.convite__texto .link-fio { margin-top: 2.5rem; }
+.convite__texto .link-fio { text-align: center; }
 .convite__selo {
   position: absolute;
   right: -2.75rem;

@@ -20,71 +20,8 @@
   }
 
   function iniciarEntrada() {
-    var abertura = document.querySelector(".abertura");
-    var cortina = document.querySelector(".cortina");
-
-    if (movimentoReduzido) {
-      raiz.classList.remove("primeira-visita", "chegando");
-      guardar("ka-visitou", "1");
-      raiz.classList.add("carregado");
-      return;
-    }
-
-    if (raiz.classList.contains("primeira-visita") && abertura) {
-      guardar("ka-visitou", "1");
-      setTimeout(function () {
-        abertura.classList.add("sai");
-        setTimeout(marcarCarregado, 450);
-        abertura.addEventListener("transitionend", function () {
-          raiz.classList.remove("primeira-visita");
-        }, { once: true });
-      }, 1900);
-      return;
-    }
-
-    if (raiz.classList.contains("chegando") && cortina) {
-      requestAnimationFrame(function () {
-        raiz.classList.remove("chegando");
-        cortina.classList.add("sobe");
-        setTimeout(marcarCarregado, 350);
-        cortina.addEventListener("transitionend", function () {
-          cortina.classList.remove("sobe");
-        }, { once: true });
-      });
-      return;
-    }
-
     marcarCarregado();
   }
-
-  function linkInterno(a, evento) {
-    if (!a || evento.defaultPrevented || evento.button !== 0) return false;
-    if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return false;
-    if (a.target && a.target !== "_self") return false;
-    if (a.hasAttribute("download")) return false;
-    var href = a.getAttribute("href") || "";
-    if (!/\.html(#.*)?$/.test(href)) return false;
-    var destino = new URL(a.href, location.href);
-    if (destino.origin !== location.origin) return false;
-    if (destino.pathname === location.pathname) return false;
-    return true;
-  }
-
-  document.addEventListener("click", function (evento) {
-    var a = evento.target.closest("a");
-    if (movimentoReduzido || !linkInterno(a, evento)) return;
-    evento.preventDefault();
-    guardar("ka-transicao", "1");
-    raiz.classList.add("saindo");
-    setTimeout(function () { window.location.href = a.href; }, 720);
-  });
-
-  window.addEventListener("pageshow", function (evento) {
-    if (evento.persisted) {
-      raiz.classList.remove("saindo", "chegando");
-      raiz.classList.add("carregado");
-    }
-  });
 
   /* ---------- 2. Cabeçalho ---------- */
   var cabecalho = document.querySelector(".cabecalho");
