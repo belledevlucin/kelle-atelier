@@ -1,96 +1,79 @@
-/* ==========================================================================
-   KeLle Atelier — interações
-   Tudo é progressivo: sem JavaScript, o conteúdo continua visível e navegável.
-   ========================================================================== */
-(function () {
+(() => {
   "use strict";
 
-  var raiz = document.documentElement;
-  var corpo = document.body;
-  var movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const raiz = document.documentElement;
+  const corpo = document.body;
+  const movimentoReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ponteiroFino = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  function guardar(chave, valor) {
-    try { sessionStorage.setItem(chave, valor); } catch (e) { /* armazenamento indisponível */ }
+  const iniciarEntrada = () => requestAnimationFrame(() => raiz.classList.add("carregado"));
+  if (document.readyState === "complete") {
+    iniciarEntrada();
+  } else {
+    window.addEventListener("load", iniciarEntrada, { once: true });
+    setTimeout(iniciarEntrada, 3000);
   }
 
-  /* ---------- 1. Abertura, chegada e saída de páginas ---------- */
-  function marcarCarregado() {
-    requestAnimationFrame(function () { raiz.classList.add("carregado"); });
-  }
-
-  function iniciarEntrada() {
-    marcarCarregado();
-  }
-
-  /* ---------- 2. Cabeçalho ---------- */
-  var cabecalho = document.querySelector(".cabecalho");
-  var ultimoY = window.scrollY;
+  const cabecalho = document.querySelector(".cabecalho");
+  let ultimoY = window.scrollY;
 
   function atualizarCabecalho() {
     if (!cabecalho) return;
-    var y = window.scrollY;
-    cabecalho.classList.toggle("rolou", y > 30);
-    var descendo = y > ultimoY && y > 320;
+    const y = window.scrollY;
     if (!corpo.classList.contains("menu-aberto")) {
-      cabecalho.classList.toggle("oculto", descendo);
+      cabecalho.classList.toggle("oculto", y > ultimoY && y > 320);
     }
     ultimoY = y;
   }
 
-  /* ---------- 3. Menu (celular) ---------- */
-  var botaoMenu = document.querySelector(".menu-botao");
-  var navegacao = document.getElementById("navegacao");
-
-  function fecharMenu() {
-    corpo.classList.remove("menu-aberto");
-    if (botaoMenu) {
-      botaoMenu.setAttribute("aria-expanded", "false");
-      botaoMenu.querySelector(".menu-botao__texto").textContent = "Menu";
-    }
-  }
+  const botaoMenu = document.querySelector(".menu-botao");
+  const navegacao = document.getElementById("navegacao");
 
   if (botaoMenu && navegacao) {
-    botaoMenu.addEventListener("click", function () {
-      var aberto = corpo.classList.toggle("menu-aberto");
+    const textoBotao = botaoMenu.querySelector(".menu-botao__texto");
+
+    const definirMenu = (aberto) => {
+      corpo.classList.toggle("menu-aberto", aberto);
       botaoMenu.setAttribute("aria-expanded", String(aberto));
-      botaoMenu.querySelector(".menu-botao__texto").textContent = aberto ? "Fechar" : "Menu";
+      textoBotao.textContent = aberto ? "Fechar" : "Menu";
+    };
+
+    botaoMenu.addEventListener("click", () => {
+      const aberto = !corpo.classList.contains("menu-aberto");
+      definirMenu(aberto);
       if (aberto) {
         cabecalho.classList.remove("oculto");
-        var primeiro = navegacao.querySelector("a");
-        if (primeiro) setTimeout(function () { primeiro.focus({ preventScroll: true }); }, 350);
+        const primeiro = navegacao.querySelector("a");
+        if (primeiro) setTimeout(() => primeiro.focus({ preventScroll: true }), 350);
       }
     });
-    document.addEventListener("keydown", function (e) {
+
+    document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && corpo.classList.contains("menu-aberto")) {
-        fecharMenu();
+        definirMenu(false);
         botaoMenu.focus();
       }
     });
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 820) fecharMenu();
+
+    window.matchMedia("(min-width: 821px)").addEventListener("change", (e) => {
+      if (e.matches) definirMenu(false);
     });
   }
 
-  /* ---------- 4. Revelações ao rolar ---------- */
-  var revelaveis = document.querySelectorAll("[data-revelar]");
+  const revelaveis = document.querySelectorAll("[data-revelar]");
   if ("IntersectionObserver" in window && !movimentoReduzido) {
-    // Elementos que começam recortados (clip-path) não "intersectam" para o
-    // observador; por isso observamos o elemento pai e revelamos o filho.
-    var alvosPorObservado = new Map();
-    var observador = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (entrada) {
-        if (entrada.isIntersecting) {
-          (alvosPorObservado.get(entrada.target) || []).forEach(function (alvo) {
-            alvo.classList.add("visivel");
-          });
-          observador.unobserve(entrada.target);
-        }
+    const alvosPorObservado = new Map();
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((entrada) => {
+        if (!entrada.isIntersecting) return;
+        alvosPorObservado.get(entrada.target).forEach((alvo) => alvo.classList.add("visivel"));
+        observador.unobserve(entrada.target);
       });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
-    revelaveis.forEach(function (el) {
-      var tipo = el.getAttribute("data-revelar");
-      var observado = (tipo === "imagem" || tipo === "fio") ? el.parentElement : el;
+
+    revelaveis.forEach((el) => {
+      const tipo = el.getAttribute("data-revelar");
+      const observado = tipo === "imagem" || tipo === "fio" ? el.parentElement : el;
       if (!alvosPorObservado.has(observado)) {
         alvosPorObservado.set(observado, []);
         observador.observe(observado);
@@ -98,75 +81,28 @@
       alvosPorObservado.get(observado).push(el);
     });
   } else {
-    revelaveis.forEach(function (el) { el.classList.add("visivel"); });
+    revelaveis.forEach((el) => el.classList.add("visivel"));
   }
 
-  /* ---------- 5. Manifesto: palavras que acendem com a leitura ---------- */
-  var manifesto = document.querySelector("[data-palavras]");
-  var palavras = [];
-
-  function dividirEmPalavras(no) {
-    Array.prototype.slice.call(no.childNodes).forEach(function (filho) {
-      if (filho.nodeType === 3) {
-        var partes = filho.textContent.split(/(\s+)/);
-        var fragmento = document.createDocumentFragment();
-        partes.forEach(function (parte) {
-          if (!parte) return;
-          if (/^\s+$/.test(parte)) {
-            fragmento.appendChild(document.createTextNode(parte));
-          } else {
-            var span = document.createElement("span");
-            span.className = "palavra";
-            span.textContent = parte;
-            fragmento.appendChild(span);
-          }
-        });
-        no.replaceChild(fragmento, filho);
-      } else if (filho.nodeType === 1) {
-        dividirEmPalavras(filho);
-      }
-    });
-  }
-
-  if (manifesto && !movimentoReduzido) {
-    dividirEmPalavras(manifesto);
-    palavras = manifesto.querySelectorAll(".palavra");
-  }
-
-  function atualizarManifesto() {
-    if (!palavras.length) return;
-    var caixa = manifesto.getBoundingClientRect();
-    var vh = window.innerHeight;
-    var progresso = (vh * 0.82 - caixa.top) / (caixa.height + vh * 0.25);
-    progresso = Math.max(0, Math.min(1, progresso));
-    var acesas = Math.round(progresso * palavras.length);
-    for (var i = 0; i < palavras.length; i++) {
-      palavras[i].classList.toggle("acesa", i < acesas);
-    }
-  }
-
-  /* ---------- 6. Paralaxe suave ---------- */
-  var paralaxes = movimentoReduzido ? [] : Array.prototype.slice.call(document.querySelectorAll("[data-paralaxe]"));
+  const paralaxes = movimentoReduzido ? [] : [...document.querySelectorAll("[data-paralaxe]")];
 
   function atualizarParalaxe() {
-    var vh = window.innerHeight;
-    paralaxes.forEach(function (el) {
-      var pai = el.parentElement.getBoundingClientRect();
+    const vh = window.innerHeight;
+    paralaxes.forEach((el) => {
+      const pai = el.parentElement.getBoundingClientRect();
       if (pai.bottom < -100 || pai.top > vh + 100) return;
-      var velocidade = parseFloat(el.getAttribute("data-paralaxe")) || 0.1;
-      var centro = pai.top + pai.height / 2 - vh / 2;
-      el.style.transform = "translate3d(0," + (-centro * velocidade).toFixed(2) + "px,0)";
+      const velocidade = parseFloat(el.getAttribute("data-paralaxe")) || 0.1;
+      const centro = pai.top + pai.height / 2 - vh / 2;
+      el.style.transform = `translate3d(0, ${(-centro * velocidade).toFixed(2)}px, 0)`;
     });
   }
 
-  /* ---------- 7. Laço de rolagem ---------- */
-  var agendado = false;
+  let agendado = false;
   function aoRolar() {
     if (agendado) return;
     agendado = true;
-    requestAnimationFrame(function () {
+    requestAnimationFrame(() => {
       atualizarCabecalho();
-      atualizarManifesto();
       atualizarParalaxe();
       agendado = false;
     });
@@ -175,80 +111,96 @@
   window.addEventListener("resize", aoRolar);
   aoRolar();
 
-  /* ---------- 8. Cursor que responde ao conteúdo ---------- */
+  function criarSeguidor(inercia, desenhar) {
+    const estado = { x: -100, y: -100, alvoX: -100, alvoY: -100 };
+    let rodando = false;
+
+    function passo() {
+      estado.x += (estado.alvoX - estado.x) * inercia;
+      estado.y += (estado.alvoY - estado.y) * inercia;
+      desenhar(estado.x, estado.y);
+      const parado = Math.abs(estado.alvoX - estado.x) < 0.1 && Math.abs(estado.alvoY - estado.y) < 0.1;
+      if (parado) rodando = false;
+      else requestAnimationFrame(passo);
+    }
+
+    return {
+      mover(x, y) {
+        estado.alvoX = x;
+        estado.alvoY = y;
+        this.redesenhar();
+      },
+      redesenhar() {
+        if (rodando) return;
+        rodando = true;
+        requestAnimationFrame(passo);
+      },
+    };
+  }
+
   if (ponteiroFino && !movimentoReduzido) {
-    var cursor = document.createElement("div");
+    const cursor = document.createElement("div");
     cursor.className = "cursor";
     cursor.setAttribute("aria-hidden", "true");
     cursor.innerHTML = '<span class="cursor__rotulo">ver</span>';
     corpo.appendChild(cursor);
-    var rotulo = cursor.firstChild;
+    const rotulo = cursor.firstChild;
 
-    var alvoX = -100, alvoY = -100, atualX = -100, atualY = -100;
-    window.addEventListener("mousemove", function (e) {
-      alvoX = e.clientX;
-      alvoY = e.clientY;
+    const seguidor = criarSeguidor(0.18, (x, y) => {
+      cursor.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      seguidor.mover(e.clientX, e.clientY);
       cursor.classList.add("ativo");
     }, { passive: true });
-    document.addEventListener("mouseleave", function () { cursor.classList.remove("ativo"); });
+    document.addEventListener("mouseleave", () => cursor.classList.remove("ativo"));
 
-    document.addEventListener("mouseover", function (e) {
-      var comRotulo = e.target.closest("[data-cursor]");
-      var link = e.target.closest("a, button, label, summary");
+    document.addEventListener("mouseover", (e) => {
+      const comRotulo = e.target.closest("[data-cursor]");
+      const link = e.target.closest("a, button, label, summary");
       cursor.classList.toggle("ver", !!comRotulo);
       cursor.classList.toggle("link", !comRotulo && !!link);
       if (comRotulo) rotulo.textContent = comRotulo.getAttribute("data-cursor");
     });
-
-    (function seguir() {
-      atualX += (alvoX - atualX) * 0.18;
-      atualY += (alvoY - atualY) * 0.18;
-      cursor.style.transform = "translate3d(" + atualX.toFixed(1) + "px," + atualY.toFixed(1) + "px,0)";
-      requestAnimationFrame(seguir);
-    })();
   }
 
-  /* ---------- 9. Índice de criações com prévia flutuante ---------- */
-  var indice = document.querySelector(".indice");
+  const indice = document.querySelector(".indice");
   if (indice && ponteiroFino && !movimentoReduzido) {
-    var previa = document.createElement("div");
+    const previa = document.createElement("div");
     previa.className = "previa";
     previa.setAttribute("aria-hidden", "true");
-    var imagemPrevia = document.createElement("img");
+    const imagemPrevia = document.createElement("img");
     imagemPrevia.alt = "";
     previa.appendChild(imagemPrevia);
     corpo.appendChild(previa);
 
-    var pX = 0, pY = 0, pAlvoX = 0, pAlvoY = 0, pAtiva = false;
-    indice.querySelectorAll("a[data-previa]").forEach(function (link) {
-      link.addEventListener("mouseenter", function () {
+    let ativa = false;
+    const seguidor = criarSeguidor(0.12, (x, y) => {
+      previa.style.transform = `translate(${(x + 40).toFixed(1)}px, ${y.toFixed(1)}px) translate(0, -50%) scale(${ativa ? 1 : 0.86})`;
+    });
+
+    const definirAtiva = (valor) => {
+      ativa = valor;
+      previa.classList.toggle("ativa", valor);
+      seguidor.redesenhar();
+    };
+
+    indice.querySelectorAll("a[data-previa]").forEach((link) => {
+      link.addEventListener("mouseenter", () => {
         imagemPrevia.src = link.getAttribute("data-previa");
-        previa.classList.add("ativa");
-        pAtiva = true;
+        definirAtiva(true);
       });
-      link.addEventListener("mouseleave", function () {
-        previa.classList.remove("ativa");
-        pAtiva = false;
-      });
+      link.addEventListener("mouseleave", () => definirAtiva(false));
     });
-    indice.addEventListener("mousemove", function (e) {
-      pAlvoX = e.clientX;
-      pAlvoY = e.clientY;
-    });
-    (function moverPrevia() {
-      pX += (pAlvoX - pX) * 0.12;
-      pY += (pAlvoY - pY) * 0.12;
-      previa.style.transform = "translate(" + (pX + 40).toFixed(1) + "px," + pY.toFixed(1) + "px) translate(0,-50%) scale(" + (pAtiva ? 1 : 0.86) + ")";
-      requestAnimationFrame(moverPrevia);
-    })();
+    indice.addEventListener("mousemove", (e) => seguidor.mover(e.clientX, e.clientY));
   }
 
-  /* ---------- 10. Matéria: acordeão acessível ---------- */
-  document.querySelectorAll(".materia__botao").forEach(function (botao) {
-    botao.addEventListener("click", function () {
-      var item = botao.closest(".materia__item");
-      var estava = item.classList.contains("aberto");
-      item.parentElement.querySelectorAll(".materia__item").forEach(function (outro) {
+  document.querySelectorAll(".materia__botao").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const item = botao.closest(".materia__item");
+      const estava = item.classList.contains("aberto");
+      item.parentElement.querySelectorAll(".materia__item").forEach((outro) => {
         outro.classList.remove("aberto");
         outro.querySelector(".materia__botao").setAttribute("aria-pressed", "false");
       });
@@ -259,15 +211,15 @@
     });
   });
 
-  /* ---------- 11. Formulário (conceitual: nada é enviado) ---------- */
-  var formulario = document.querySelector(".formulario");
-  if (formulario) {
-    formulario.addEventListener("submit", function (e) {
+  const formulario = document.querySelector(".formulario");
+  const agradecimento = document.querySelector(".agradecimento");
+  if (formulario && agradecimento) {
+    formulario.addEventListener("submit", (e) => {
       e.preventDefault();
-      var valido = true;
-      formulario.querySelectorAll("[required]").forEach(function (campo) {
-        var erro = document.getElementById(campo.getAttribute("aria-describedby"));
-        var mensagem = "";
+      let valido = true;
+      formulario.querySelectorAll("[required]").forEach((campo) => {
+        const erro = document.getElementById(campo.getAttribute("aria-describedby"));
+        let mensagem = "";
         if (!campo.value.trim()) {
           mensagem = "Este campo é importante para a gente.";
         } else if (campo.type === "email" && !campo.checkValidity()) {
@@ -275,12 +227,14 @@
         }
         campo.setAttribute("aria-invalid", mensagem ? "true" : "false");
         if (erro) erro.textContent = mensagem;
-        if (mensagem && valido) { campo.focus(); valido = false; }
+        if (mensagem && valido) {
+          campo.focus();
+          valido = false;
+        }
       });
       if (!valido) return;
 
-      var nome = formulario.querySelector("#nome").value.trim().split(/\s+/)[0];
-      var agradecimento = document.querySelector(".agradecimento");
+      const nome = formulario.querySelector("#nome").value.trim().split(/\s+/)[0];
       agradecimento.querySelector("[data-nome]").textContent = nome;
       formulario.hidden = true;
       agradecimento.classList.add("visivel");
@@ -288,34 +242,19 @@
       agradecimento.focus();
     });
 
-    var novaMensagem = document.querySelector("[data-nova-mensagem]");
+    const novaMensagem = agradecimento.querySelector("[data-nova-mensagem]");
     if (novaMensagem) {
-      novaMensagem.addEventListener("click", function () {
+      novaMensagem.addEventListener("click", () => {
         formulario.reset();
         formulario.hidden = false;
-        document.querySelector(".agradecimento").classList.remove("visivel");
+        agradecimento.classList.remove("visivel");
         formulario.querySelector("input").focus();
       });
     }
   }
 
-  /* ---------- 12. Ano no rodapé ---------- */
-  document.querySelectorAll("[data-ano]").forEach(function (el) {
-    el.textContent = new Date().getFullYear();
+  const ano = String(new Date().getFullYear());
+  document.querySelectorAll("[data-ano]").forEach((el) => {
+    el.textContent = ano;
   });
-
-  /* ---------- Início ---------- */
-  var iniciou = false;
-  function iniciar() {
-    if (iniciou) return;
-    iniciou = true;
-    iniciarEntrada();
-  }
-  if (document.readyState === "complete") {
-    iniciar();
-  } else {
-    window.addEventListener("load", iniciar);
-    // segurança: se alguma imagem demorar, a entrada não fica presa
-    setTimeout(iniciar, 3000);
-  }
 })();

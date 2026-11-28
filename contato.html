@@ -4,16 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contato — Kelle Atelier</title>
-    <meta name="description" content="Encomendas, colaborações ou um simples olá: fale com a KeLle Atelier.">
-    <meta name="theme-color" content="#f6efe4">
+    <meta name="description" content="Encomendas, colaborações ou um simples olá: fale com a Kelle Atelier.">
+    <meta name="theme-color" content="#2e211a">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/estilo.css">
     <script>
         (function (r) {
             r.classList.add("js");
+            if (document.fonts && document.fonts.load) {
+                r.classList.add("fontes-carregando");
+                var liberar = function () { r.classList.remove("fontes-carregando"); };
+                Promise.race([
+                    Promise.all([
+                        document.fonts.load('400 1em "Cormorant Garamond"'),
+                        document.fonts.load('italic 300 1em "Cormorant Garamond"'),
+                        document.fonts.load('400 1em "Jost"')
+                    ]),
+                    new Promise(function (ok) { setTimeout(ok, 2500); })
+                ]).then(liberar, liberar);
+            }
         })(document.documentElement);
     </script>
     <script src="js/script.js" defer></script>
@@ -23,8 +35,8 @@
 
     <header class="cabecalho">
         <div class="cabecalho__interno">
-            <a class="marca" href="index.html" aria-label="KeLle Atelier — página inicial">
-                <span class="marca__nome">Ke<em>ll</em>e</span>
+            <a class="marca" href="index.html" aria-label="Kelle Atelier — página inicial">
+                <span class="marca__nome">Ke<i>ll</i>e</span>
                 <span class="marca__sub">Atelier</span>
             </a>
             <button class="menu-botao" type="button" aria-expanded="false" aria-controls="navegacao">
@@ -45,7 +57,6 @@
 
     <main id="conteudo">
 
-        <!-- ===================== ABERTURA ===================== -->
         <section class="abertura-pagina" aria-labelledby="titulo-pagina">
             <div class="grade">
                 <p class="abertura-pagina__rotulo rotulo" data-entrada style="--atraso:.15s">Contato</p>
@@ -53,17 +64,16 @@
                     <span class="linha" style="--i:0"><span>Vamos</span></span>
                     <span class="linha recuo" style="--i:1"><span><em>conversar?</em></span></span>
                 </h1>
-                <p class="abertura-pagina__texto texto" data-entrada style="--atraso:.8s">Para encomendas, colaborações, feedback ou simplesmente para dizer olá <3 </p>
+                <p class="abertura-pagina__texto texto" data-entrada style="--atraso:.8s">Para encomendas, colaborações, feedback ou simplesmente para dizer olá &lt;3</p>
             </div>
         </section>
 
-        <!-- ===================== CONTATO ===================== -->
-        <section class="secao contato" aria-label="Formas de contato" style="padding-top: clamp(1rem, 3vw, 2rem)">
+        <section class="secao contato" aria-label="Formas de contato">
             <div class="grade">
                 <div class="contato__info">
                     <div class="contato__bloco" data-revelar>
                         <h2>E-mail</h2>
-                        <a href="mailto:ola@kelleatelier.com.br">kelleatelier@gmail.com</a>
+                        <a href="mailto:kelleatelier@gmail.com">kelleatelier@gmail.com</a>
                     </div>
                     <div class="contato__bloco" data-revelar style="--atraso:.1s">
                         <h2>Instagram</h2>
@@ -103,8 +113,8 @@
                             <label for="assunto-colaboracao">Colaboração</label>
                             <input type="radio" name="assunto" id="assunto-duvida" value="duvida">
                             <label for="assunto-duvida">Dúvida</label>
-                            <input type="radio" name="assunto" id="assunto-ola" value="ola">
-                            <label for="assunto-ola">Feedback</label>
+                            <input type="radio" name="assunto" id="assunto-feedback" value="feedback">
+                            <label for="assunto-feedback">Feedback</label>
                         </div>
                     </fieldset>
                     <div class="campo" data-revelar style="--atraso:.24s">
@@ -121,13 +131,12 @@
                     <p class="rotulo">Mensagem recebida</p>
                     <h2>Obrigada, <em data-nome></em>.</h2>
                     <p class="lead">Sua mensagem chegou ao ateliê. Em breve você será respondido.</p>
-                    <p style="margin-top:2.5rem"><button class="link-fio" type="button" data-nova-mensagem>Escrever outra mensagem <span class="seta" aria-hidden="true">→</span></button></p>
+                    <p class="agradecimento__acao"><button class="link-fio" type="button" data-nova-mensagem>Escrever outra mensagem <span class="seta" aria-hidden="true">→</span></button></p>
                 </div>
             </div>
         </section>
 
-        <!-- ===================== PERGUNTAS ===================== -->
-        <section class="secao" aria-labelledby="titulo-perguntas" style="padding-top:0">
+        <section class="secao secao--sem-topo" aria-labelledby="titulo-perguntas">
             <div class="grade cabeca-secao">
                 <p class="cabeca-secao__rotulo rotulo" data-revelar>Antes de escrever</p>
                 <h2 class="cabeca-secao__titulo" id="titulo-perguntas" data-revelar="linhas">
@@ -164,7 +173,7 @@
             <div class="rodape__chamada" data-revelar>
                 <p class="rotulo">Encomendas &amp; conversas</p>
                 <h2 class="rodape__titulo">Conte sua ideia.<br><em>Nós fazemos</em> o resto.</h2>
-                <a class="link-fio" href="servicos.html"> Ver catálogo <span class="seta" aria-hidden="true">→</span></a>
+                <a class="link-fio" href="servicos.html">Ver catálogo <span class="seta" aria-hidden="true">→</span></a>
             </div>
             <div class="rodape__colunas">
                 <div>
@@ -179,7 +188,7 @@
                 <div>
                     <h2>Ateliê</h2>
                     <ul>
-                        <li><a href="mailto:ola@kelleatelier.com.br">kelleatelier@gmail.com</a></li>
+                        <li><a href="mailto:kelleatelier@gmail.com">kelleatelier@gmail.com</a></li>
                         <li>@kelle.atelier</li>
                         <li>Encomendas sob medida</li>
                     </ul>
