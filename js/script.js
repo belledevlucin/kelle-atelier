@@ -213,6 +213,23 @@
 
   const formulario = document.querySelector(".formulario");
   const agradecimento = document.querySelector(".agradecimento");
+  const telefone = document.querySelector("#telefone");
+
+  function formatarTelefone(valor) {
+    const d = valor.replace(/[^0-9]/g, "").slice(0, 11);
+    if (d.length === 0) return "";
+    if (d.length <= 2) return "(" + d;
+    if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
+    if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
+    return "(" + d.slice(0, 2) + ") " + d.slice(2, 7) + "-" + d.slice(7);
+  }
+
+  if (telefone) {
+    telefone.addEventListener("input", () => {
+      telefone.value = formatarTelefone(telefone.value);
+    });
+  }
+
   if (formulario && agradecimento) {
     formulario.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -232,6 +249,17 @@
           valido = false;
         }
       });
+      if (telefone) {
+        const digitos = telefone.value.replace(/[^0-9]/g, "").length;
+        const erroTelefone = document.getElementById("erro-telefone");
+        const mensagemTelefone = digitos && digitos < 10 ? "Confira o telefone com DDD, por favor." : "";
+        telefone.setAttribute("aria-invalid", mensagemTelefone ? "true" : "false");
+        if (erroTelefone) erroTelefone.textContent = mensagemTelefone;
+        if (mensagemTelefone && valido) {
+          telefone.focus();
+          valido = false;
+        }
+      }
       if (!valido) return;
 
       const nome = formulario.querySelector("#nome").value.trim().split(/\s+/)[0];

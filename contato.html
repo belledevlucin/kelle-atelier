@@ -72,7 +72,7 @@
 
         <section class="secao contato" aria-label="Formas de contato">
             <div class="grade">
-                <div class="contato__info">
+                <aside class="contato__info" aria-label="Outras formas de contato">
                     <div class="contato__bloco" data-revelar>
                         <h2>E-mail</h2>
                         <a href="mailto:kelleatelier@gmail.com">kelleatelier@gmail.com</a>
@@ -92,7 +92,7 @@
                              width="896" height="1200" loading="lazy"
                              alt="Chaveiro amigurumi de gatinho branco preso a uma mochila verde-oliva, perto de uma janela com planta.">
                     </figure>
-                </div>
+                </aside>
 
                 <form class="formulario" novalidate aria-labelledby="titulo-formulario">
                     <h2 class="visualmente-oculto" id="titulo-formulario">Envie uma mensagem</h2>
@@ -105,6 +105,11 @@
                         <label for="email">E-mail</label>
                         <input id="email" name="email" type="email" autocomplete="email" placeholder="seu@email.com" required aria-describedby="erro-email">
                         <span class="campo__erro" id="erro-email" aria-live="polite"></span>
+                    </div>
+                    <div class="campo" data-revelar style="--atraso:.12s">
+                        <label for="telefone">Telefone / WhatsApp <span class="campo__opcional">(opcional)</span></label>
+                        <input id="telefone" name="telefone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(47) 99999-9999" maxlength="15" aria-describedby="erro-telefone">
+                        <span class="campo__erro" id="erro-telefone" aria-live="polite"></span>
                     </div>
                     <fieldset class="campo" data-revelar style="--atraso:.16s">
                         <legend>Sobre o que vamos conversar?</legend>
@@ -120,7 +125,7 @@
                         </div>
                     </fieldset>
                     <section class="resumo-encomenda" aria-labelledby="resumo-titulo" data-resumo hidden>
-                        <img class="resumo-encomenda__foto" data-resumo-foto alt="">
+                        <img class="resumo-encomenda__foto" data-resumo-foto alt="Foto da peça escolhida para encomenda.">
                         <div class="resumo-encomenda__info">
                             <h3 class="resumo-encomenda__titulo rotulo" id="resumo-titulo">Sua encomenda</h3>
                             <dl class="resumo-encomenda__dados">

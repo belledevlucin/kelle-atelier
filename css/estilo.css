@@ -1,3 +1,17 @@
+/*
+================================================================================= 
+TRABALHO FINAL - WEB DESIGN
+Tema do Projeto: Kelle Atelier - Ateliê de crochê, moda e artesanato
+Data de Entrega: 03/12/2026
+Integrantes: 1. Caike Warmeling
+             2. Isabelle Viñas Lucin
+             3. Kemilly Domingos de Souza
+================================================================================= */
+/*
+==========================================================================
+SEÇÃO 1: ABERTURA CENTRALIZADA DAS PÁGINAS INTERNAS
+==========================================================================
+*/
 
 
 .abertura-pagina .grade {
@@ -25,6 +39,11 @@
 .abertura-pagina .recuo {
     padding-left: 0;
 }
+/*
+==========================================================================
+SEÇÃO 2: VARIÁVEIS (PALETA DE CORES, FONTES E ESPAÇAMENTOS)
+==========================================================================
+*/
 :root {
   --creme: #f6efe4;
   --creme-claro: #fbf7f0;
@@ -62,6 +81,11 @@
   --cortina: cubic-bezier(0.77, 0, 0.18, 1);
 }
 
+/*
+==========================================================================
+SEÇÃO 3: RESET CSS E ESTILOS GLOBAIS
+==========================================================================
+*/
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -117,6 +141,11 @@ em { font-style: italic; }
   outline-offset: 4px;
 }
 
+/*
+==========================================================================
+SEÇÃO 4: UTILITÁRIOS, GRADE E COMPONENTES REUTILIZÁVEIS
+==========================================================================
+*/
 .pular-conteudo {
   position: fixed;
   top: 0.75rem;
@@ -139,6 +168,9 @@ em { font-style: italic; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+#conteudo { display: block; }
+#conteudo:focus { outline: none; }
 
 .grade {
   display: grid;
@@ -257,6 +289,11 @@ button.link-fio {
   vector-effect: non-scaling-stroke;
 }
 
+/*
+==========================================================================
+SEÇÃO 5: CABEÇALHO E MENU DE NAVEGAÇÃO
+==========================================================================
+*/
 .cabecalho {
   position: fixed;
   inset: 0 0 auto 0;
@@ -305,14 +342,14 @@ button.link-fio {
   color: var(--creme);
 }
 
-.navegacao ul {
+#navegacao ul {
   display: flex;
   gap: clamp(1.5rem, 3vw, 3rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.navegacao a {
+#navegacao a {
   position: relative;
   display: inline-block;
   padding-block: 0.35rem;
@@ -323,9 +360,9 @@ button.link-fio {
   color: var(--creme);
   transition: color 0.4s;
 }
-.navegacao a:hover { color: var(--terracota-claro); }
-.navegacao a .num { display: none; }
-.navegacao a::after {
+#navegacao a:hover { color: var(--terracota-claro); }
+#navegacao a .num { display: none; }
+#navegacao a::after {
   content: "";
   position: absolute;
   left: 0;
@@ -337,8 +374,8 @@ button.link-fio {
   transform-origin: right;
   transition: transform 0.6s var(--suave);
 }
-.navegacao a:hover::after,
-.navegacao a[aria-current="page"]::after {
+#navegacao a:hover::after,
+#navegacao a[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -376,7 +413,7 @@ button.link-fio {
 @media (max-width: 820px) {
   .menu-botao { display: inline-flex; align-items: center; }
 
-  .navegacao {
+  #navegacao {
     position: fixed;
     inset: 0;
     z-index: 1;
@@ -389,15 +426,15 @@ button.link-fio {
     clip-path: inset(0 0 100% 0);
     transition: clip-path 0.9s var(--cortina), visibility 0s 0.9s;
   }
-  .menu-aberto .navegacao {
+  .menu-aberto #navegacao {
     visibility: visible;
     clip-path: inset(0 0 0 0);
     transition: clip-path 0.9s var(--cortina), visibility 0s;
   }
-  .navegacao ul { flex-direction: column; gap: 0.4rem; }
-  .navegacao li { overflow: hidden; border-top: 1px solid var(--linha-clara); }
-  .navegacao li:last-child { border-bottom: 1px solid var(--linha-clara); }
-  .navegacao a {
+  #navegacao ul { flex-direction: column; gap: 0.4rem; }
+  #navegacao li { overflow: hidden; border-top: 1px solid var(--linha-clara); }
+  #navegacao li:last-child { border-bottom: 1px solid var(--linha-clara); }
+  #navegacao a {
     display: flex;
     align-items: baseline;
     gap: 1rem;
@@ -412,20 +449,20 @@ button.link-fio {
     transform: translateY(100%);
     transition: transform 0.9s var(--suave);
   }
-  .navegacao a::after { display: none; }
-  .navegacao a[aria-current="page"] { font-style: italic; color: var(--terracota-claro); }
-  .navegacao a .num {
+  #navegacao a::after { display: none; }
+  #navegacao a[aria-current="page"] { font-style: italic; color: var(--terracota-claro); }
+  #navegacao a .num {
     display: inline;
     font-family: var(--sans);
     font-size: var(--fs-rotulo);
     letter-spacing: 0.2em;
     color: var(--creme-apagado);
   }
-  .menu-aberto .navegacao a { transform: none; }
-  .menu-aberto .navegacao li:nth-child(1) a { transition-delay: 0.25s; }
-  .menu-aberto .navegacao li:nth-child(2) a { transition-delay: 0.32s; }
-  .menu-aberto .navegacao li:nth-child(3) a { transition-delay: 0.39s; }
-  .menu-aberto .navegacao li:nth-child(4) a { transition-delay: 0.46s; }
+  .menu-aberto #navegacao a { transform: none; }
+  .menu-aberto #navegacao li:nth-child(1) a { transition-delay: 0.25s; }
+  .menu-aberto #navegacao li:nth-child(2) a { transition-delay: 0.32s; }
+  .menu-aberto #navegacao li:nth-child(3) a { transition-delay: 0.39s; }
+  .menu-aberto #navegacao li:nth-child(4) a { transition-delay: 0.46s; }
   .navegacao__rodape {
     display: block;
     font-size: var(--fs-pequeno);
@@ -437,6 +474,11 @@ button.link-fio {
   .menu-aberto { overflow: hidden; }
 }
 
+/*
+==========================================================================
+SEÇÃO 6: CURSOR, ANIMAÇÕES DE ENTRADA E MOLDURAS DE IMAGEM
+==========================================================================
+*/
 .cursor {
   position: fixed;
   top: 0;
@@ -551,6 +593,11 @@ button.link-fio {
 }
 .legenda i { font-family: var(--serifada); font-size: 1.05rem; color: var(--chocolate); }
 
+/*
+==========================================================================
+SEÇÃO 7: PÁGINA INICIAL (INDEX)
+==========================================================================
+*/
 .hero {
   position: relative;
   min-height: 100svh;
@@ -840,6 +887,11 @@ button.link-fio {
   padding-bottom: clamp(3rem, 7vw, 6rem);
 }
 
+/*
+==========================================================================
+SEÇÃO 8: RODAPÉ
+==========================================================================
+*/
 .rodape {
   position: relative;
   overflow: hidden;
@@ -906,6 +958,11 @@ button.link-fio {
 }
 .rodape .link-fio { color: var(--creme); }
 
+/*
+==========================================================================
+SEÇÃO 9: ABERTURA DAS PÁGINAS INTERNAS E PÁGINA SOBRE
+==========================================================================
+*/
 .abertura-pagina {
   padding-top: calc(var(--altura-cabecalho) + clamp(3.5rem, 9vw, 7.5rem));
   padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
@@ -1034,6 +1091,11 @@ button.link-fio {
 .citacao blockquote em { color: var(--terracota-claro); }
 .citacao footer { margin-top: 2rem; font-size: var(--fs-pequeno); letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251, 247, 240, 0.8); }
 
+/*
+==========================================================================
+SEÇÃO 10: ÍNDICE, PRÉVIA E ENCOMENDAS
+==========================================================================
+*/
 .indice { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
 .indice li { border-top: 1px solid var(--linha); }
 .indice li:last-child { border-bottom: 1px solid var(--linha); }
@@ -1096,6 +1158,11 @@ button.link-fio {
 .encomendas__lista h3 { grid-column: 2 / 7; font-size: var(--fs-h3); }
 .encomendas__lista p { grid-column: 7 / 12; color: var(--texto-suave); }
 
+/*
+==========================================================================
+SEÇÃO 11: PÁGINA DE CONTATO E FORMULÁRIO
+==========================================================================
+*/
 .contato { padding-top: clamp(1rem, 3vw, 2rem); }
 .contato .grade { row-gap: 4rem; align-items: start; }
 .contato__info { grid-column: 1 / 5; display: grid; gap: 2.5rem; }
@@ -1166,6 +1233,7 @@ fieldset.campo::after { display: none; }
 .campo__erro { min-height: 1.2em; font-size: 0.75rem; color: var(--terracota); }
 
 .escolhas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+.campo__opcional { font-size: 0.75em; letter-spacing: 0.05em; text-transform: none; color: var(--texto-suave); }
 .escolhas input { position: absolute; opacity: 0; pointer-events: none; }
 .escolhas label,
 .filtro {
@@ -1290,6 +1358,11 @@ fieldset.campo::after { display: none; }
   .processo__lista li:nth-child(2)::before { right: 0; }
 }
 
+/*
+==========================================================================
+SEÇÃO 12: RESPONSIVIDADE (CELULAR / MOBILE) - PÁGINAS
+==========================================================================
+*/
 @media (max-width: 820px) {
   :root { --altura-cabecalho: 4.5rem; }
 
@@ -1383,6 +1456,11 @@ fieldset.campo::after { display: none; }
 }
 
 
+/*
+==========================================================================
+SEÇÃO 13: CATÁLOGO (SERVIÇOS) - FILTROS, BUSCA E ORDENAÇÃO
+==========================================================================
+*/
 .vitrine {
   max-width: var(--largura-max);
   margin-inline: auto;
@@ -1689,7 +1767,12 @@ fieldset.campo::after { display: none; }
 }
 .ferramentas__limpar { margin-left: auto; font-size: 0.6875rem; }
 
-.vitrine__grade {
+/*
+==========================================================================
+SEÇÃO 14: CATÁLOGO (SERVIÇOS) - GALERIA DE PEÇAS
+==========================================================================
+*/
+#vitrine-grade {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 4vw, 3.5rem) var(--vao);
@@ -1698,18 +1781,18 @@ fieldset.campo::after { display: none; }
   list-style: none;
   transition: opacity 0.26s ease, transform 0.26s ease;
 }
-.vitrine__grade.trocando { opacity: 0; transform: translateY(0.6rem); }
-.vitrine__grade.entrando .peca {
+#vitrine-grade.trocando { opacity: 0; transform: translateY(0.6rem); }
+#vitrine-grade.entrando .peca {
   animation: peca-entra 0.8s var(--suave) both;
   animation-delay: calc(var(--i, 0) * 55ms);
 }
 @keyframes peca-entra { from { opacity: 0; transform: translateY(1.25rem); } to { opacity: 1; transform: none; } }
 
-@media (min-width: 700px) { .vitrine__grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 1100px) { .vitrine__grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 700px) { #vitrine-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { #vitrine-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1700px) {
   .vitrine { max-width: 1840px; }
-  .vitrine__grade { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #vitrine-grade { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 .peca__botao {
@@ -1810,6 +1893,11 @@ fieldset.campo::after { display: none; }
 }
 .vitrine__vazio .link-fio { font-family: var(--sans); color: var(--cafe); }
 
+/*
+==========================================================================
+SEÇÃO 15: CATÁLOGO (SERVIÇOS) - DETALHE DA PEÇA (MODAL)
+==========================================================================
+*/
 .detalhe-aberto { overflow: hidden; }
 .detalhe-aberto .cursor { opacity: 0 !important; }
 
@@ -2020,6 +2108,11 @@ fieldset.campo::after { display: none; }
 .cores-peca__status { margin-top: 0.6rem; font-size: var(--fs-pequeno); color: var(--texto-suave); }
 .cores-peca__status[data-estado="indisponivel"] { color: var(--terracota); }
 
+/*
+==========================================================================
+SEÇÃO 16: RESPONSIVIDADE (CELULAR / MOBILE) - CATÁLOGO
+==========================================================================
+*/
 @media (max-width: 820px) {
   .vitrine__barra { flex-direction: column; gap: 0.5rem; }
   .vitrine__filtros { width: 100%; }
@@ -2091,6 +2184,11 @@ fieldset.campo::after { display: none; }
   .faixa__trilho { animation: none; }
 }
 
+/*
+==========================================================================
+SEÇÃO 17: PÁGINA SOBRE - FOTOS E HISTÓRIA DAS CRIADORAS
+==========================================================================
+*/
 .historia--dupla {
     padding-top: 0%;
     padding-bottom: 5rem;
