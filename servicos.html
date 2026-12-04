@@ -29,6 +29,9 @@
         })(document.documentElement);
     </script>
     <script src="js/script.js" defer></script>
+    <script src="js/produtos.js" defer></script>
+    <script src="js/encomenda.js" defer></script>
+    <script src="js/catalogo.js" defer></script>
 </head>
 <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
@@ -54,6 +57,129 @@
             </nav>
         </div>
     </header>
+
+    <main id="conteudo">
+
+        <section class="abertura-pagina" aria-labelledby="titulo-pagina">
+            <div class="grade">
+                <p class="abertura-pagina__rotulo rotulo" data-entrada style="--atraso:.15s">Catálogo</p>
+                <h1 class="abertura-pagina__titulo" id="titulo-pagina">
+                    <span class="linha" style="--i:0"><span>Peças para</span></span>
+                    <span class="linha recuo" style="--i:1"><span><em>escolher com calma.</em></span></span>
+                </h1>
+                <p class="abertura-pagina__texto texto" data-entrada style="--atraso:.8s">Bolsas, roupas e amigurumis feitos à mão, um ponto de cada vez. Toque em uma peça para ver mais fotos e detalhes.</p>
+            </div>
+        </section>
+
+        <section class="vitrine" aria-labelledby="titulo-vitrine">
+            <h2 class="visualmente-oculto" id="titulo-vitrine">Peças do catálogo</h2>
+
+            <div class="vitrine__barra">
+                <div class="vitrine__filtros">
+                    <div class="filtros" role="group" aria-label="Filtrar por categoria">
+                        <button class="filtro" type="button" data-categoria="" aria-pressed="true">Todas</button>
+                        <button class="filtro" type="button" data-categoria="bolsas" aria-pressed="false">Bolsas</button>
+                        <button class="filtro" type="button" data-categoria="roupas" aria-pressed="false">Roupas</button>
+                        <button class="filtro" type="button" data-categoria="amigurumis" aria-pressed="false" aria-controls="filtros-tipo" aria-expanded="false">Amigurumis</button>
+                    </div>
+                    <div class="filtros-tipo" id="filtros-tipo" inert>
+                        <div class="filtros filtros--tipo" role="group" aria-label="Filtrar amigurumis por tipo">
+                            <button class="filtro filtro--tipo" type="button" data-subcategoria="" aria-pressed="true">Todos</button>
+                            <button class="filtro filtro--tipo" type="button" data-subcategoria="pelucia" aria-pressed="false">Pelúcias</button>
+                            <button class="filtro filtro--tipo" type="button" data-subcategoria="chaveiro" aria-pressed="false">Chaveiros</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="vitrine__contagem rotulo" aria-live="polite" data-contagem></p>
+            </div>
+
+            <div class="ferramentas" role="search" aria-label="Pesquisar e filtrar peças">
+                <div class="busca">
+                    <label class="visualmente-oculto" for="busca">Pesquisar peça pelo nome</label>
+                    <svg class="busca__icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+                    <input class="busca__campo" id="busca" type="search" placeholder="Buscar pelo nome" autocomplete="off" spellcheck="false" data-busca>
+                </div>
+
+                <div class="seletor-cores">
+                    <button class="ferramenta" type="button" aria-expanded="false" aria-controls="paleta" data-abrir-paleta>
+                        <span class="ferramenta__rotulo">Cores</span>
+                        <span class="ferramenta__amostras" data-amostras aria-hidden="true"></span>
+                        <span class="ferramenta__seta" aria-hidden="true"></span>
+                    </button>
+                    <div class="paleta" id="paleta" role="group" aria-label="Filtrar por cor" data-paleta hidden>
+                        <div class="paleta__grupos" data-paleta-grupos></div>
+                        <div class="paleta__rodape">
+                            <ul class="paleta__legenda" aria-label="Legenda de disponibilidade">
+                                <li><span class="bolinha bolinha--legenda" data-estado="disponivel" aria-hidden="true"></span>Disponível</li>
+                                <li><span class="bolinha bolinha--legenda" data-estado="confirmar" aria-hidden="true"></span>A confirmar</li>
+                                <li><span class="bolinha bolinha--legenda" data-estado="indisponivel" aria-hidden="true"></span>Indisponível</li>
+                            </ul>
+                            <button class="link-fio paleta__limpar" type="button" data-limpar-cores>Limpar cores</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ordenar">
+                    <label class="ferramenta__rotulo" for="ordem">Ordenar</label>
+                    <select class="ordenar__campo" id="ordem" data-ordem>
+                        <option value="">Padrão</option>
+                        <option value="az">Nome: A–Z</option>
+                        <option value="za">Nome: Z–A</option>
+                    </select>
+                </div>
+
+                <button class="link-fio ferramentas__limpar" type="button" data-limpar-filtros hidden>Limpar filtros</button>
+            </div>
+
+            <ul class="vitrine__grade" id="vitrine-grade" aria-busy="true">
+                <li class="peca peca--esqueleto" aria-hidden="true"><span class="moldura peca__foto carregando"></span><span class="peca__barra"></span><span class="peca__barra peca__barra--curta"></span></li>
+                <li class="peca peca--esqueleto" aria-hidden="true"><span class="moldura peca__foto carregando"></span><span class="peca__barra"></span><span class="peca__barra peca__barra--curta"></span></li>
+                <li class="peca peca--esqueleto" aria-hidden="true"><span class="moldura peca__foto carregando"></span><span class="peca__barra"></span><span class="peca__barra peca__barra--curta"></span></li>
+                <li class="peca peca--esqueleto" aria-hidden="true"><span class="moldura peca__foto carregando"></span><span class="peca__barra"></span><span class="peca__barra peca__barra--curta"></span></li>
+            </ul>
+            <p class="vitrine__vazio" data-vazio hidden>Nenhuma peça combina com esses filtros. <button class="link-fio" type="button" data-limpar>Limpar filtros</button></p>
+            <noscript><p class="vitrine__vazio">O catálogo precisa de JavaScript ativado para exibir as peças.</p></noscript>
+        </section>
+
+        <div class="catalogo">
+            <a class="link-fio" href="contato.html">Quer uma peça sob medida? Fale com a gente <span class="seta" aria-hidden="true">→</span></a>
+        </div>
+
+    </main>
+
+    <dialog class="detalhe" id="detalhe" aria-labelledby="detalhe-nome">
+        <div class="detalhe__caixa">
+            <button class="detalhe__fechar" type="button" data-fechar>
+                <span>Fechar</span><span class="detalhe__x" aria-hidden="true"></span>
+            </button>
+
+            <div class="detalhe__galeria">
+                <div class="detalhe__palco moldura" data-palco>
+                    <img class="detalhe__imagem" data-imagem alt="">
+                    <button class="detalhe__seta detalhe__seta--anterior" type="button" data-anterior aria-label="Foto anterior"><span aria-hidden="true">←</span></button>
+                    <button class="detalhe__seta detalhe__seta--proxima" type="button" data-proxima aria-label="Próxima foto"><span aria-hidden="true">→</span></button>
+                    <p class="detalhe__contador" data-contador aria-live="polite"></p>
+                </div>
+                <ul class="detalhe__miniaturas" data-miniaturas aria-label="Fotos da peça"></ul>
+            </div>
+
+            <div class="detalhe__info">
+                <p class="rotulo" data-rotulo></p>
+                <h2 class="detalhe__nome" id="detalhe-nome" data-nome></h2>
+                <div class="detalhe__descricao" data-descricao></div>
+                <div class="cores-peca" data-cores-peca hidden>
+                    <p class="cores-peca__titulo" id="cores-peca-titulo"><span class="cores-peca__rotulo">Cor</span> <span data-cor-nome></span></p>
+                    <div class="cores-peca__lista" role="radiogroup" aria-labelledby="cores-peca-titulo" aria-required="true" data-cor-lista></div>
+                    <p class="cores-peca__status" data-cor-status></p>
+                </div>
+                <dl class="ficha" data-ficha></dl>
+                <div class="detalhe__encomenda">
+                    <a class="link-fio detalhe__acao" href="contato.html" data-encomendar aria-describedby="encomenda-dica">Encomendar uma peça assim <span class="seta" aria-hidden="true">→</span></a>
+                    <p class="detalhe__dica" id="encomenda-dica" data-encomenda-dica hidden></p>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <footer class="rodape">
         <div class="grade">

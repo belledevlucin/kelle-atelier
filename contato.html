@@ -29,6 +29,8 @@
         })(document.documentElement);
     </script>
     <script src="js/script.js" defer></script>
+    <script src="js/produtos.js" defer></script>
+    <script src="js/encomenda.js" defer></script>
 </head>
 <body>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
@@ -84,8 +86,8 @@
                         <p>Encomendas personalizadas</p>
                     </div>
                     <figure class="contato__figura moldura" data-revelar="imagem" style="--atraso:.3s">
-                        <img src="img/web/chaveiro-mochila-800.jpg"
-                             srcset="img/web/chaveiro-mochila-800.jpg 597w, img/web/chaveiro-mochila-1600.jpg 896w"
+                        <img src="img/web/amigurumis/chaveiros/chaveiro-nevoa-800.jpg"
+                             srcset="img/web/amigurumis/chaveiros/chaveiro-nevoa-800.jpg 597w, img/web/amigurumis/chaveiros/chaveiro-nevoa-1600.jpg 896w"
                              sizes="(max-width: 820px) 60vw, 20rem"
                              width="896" height="1200" loading="lazy"
                              alt="Chaveiro amigurumi de gatinho branco preso a uma mochila verde-oliva, perto de uma janela com planta.">
@@ -117,6 +119,21 @@
                             <label for="assunto-feedback">Feedback</label>
                         </div>
                     </fieldset>
+                    <section class="resumo-encomenda" aria-labelledby="resumo-titulo" data-resumo hidden>
+                        <img class="resumo-encomenda__foto" data-resumo-foto alt="">
+                        <div class="resumo-encomenda__info">
+                            <h3 class="resumo-encomenda__titulo rotulo" id="resumo-titulo">Sua encomenda</h3>
+                            <dl class="resumo-encomenda__dados">
+                                <dt>Produto</dt>
+                                <dd data-resumo-nome></dd>
+                                <dt data-resumo-rotulo-cor>Cor escolhida</dt>
+                                <dd><span class="bolinha" data-resumo-bolinha aria-hidden="true"></span><span data-resumo-cor></span></dd>
+                            </dl>
+                            <button class="link-fio resumo-encomenda__remover" type="button" data-resumo-remover>Remover peça</button>
+                        </div>
+                        <input type="hidden" name="peca" data-encomenda-peca>
+                        <input type="hidden" name="cor" data-encomenda-cor>
+                    </section>
                     <div class="campo" data-revelar style="--atraso:.24s">
                         <label for="mensagem">Mensagem</label>
                         <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte sua ideia!" required aria-describedby="erro-mensagem"></textarea>
